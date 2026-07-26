@@ -230,5 +230,6 @@ function activeLinkStyle({
   return {
     fontWeight: isActive ? 'bold' : undefined,
     color: isPending ? 'grey' : 'black',
+    borderBottom: isActive ? '2px solid black' : undefined,
   };
 }
