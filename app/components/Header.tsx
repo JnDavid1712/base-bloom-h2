@@ -7,6 +7,9 @@ import {
 } from '@shopify/hydrogen';
 import type {HeaderQuery, CartApiQueryFragment} from 'storefrontapi.generated';
 import {useAside} from '~/components/Aside';
+import {SearchIcon} from './icons/SearchIcon';
+import {CartIcon} from './icons/CartIcon';
+import {AccountIcon} from './icons/AccountIcon';
 
 interface HeaderProps {
   header: HeaderQuery;
@@ -25,19 +28,16 @@ export function Header({
 }: HeaderProps) {
   const {shop, menu} = header;
   return (
-    <header className="flex items-center justify-between gap-4 px-16 py-4 border-b border-gray-200">
+    <header className="flex items-center justify-between gap-4 px-16 py-4 border-b border-gray-200 sticky top-0 bg-white z-50">
       <HeaderMenu
         menu={menu}
         viewport="desktop"
         primaryDomainUrl={header.shop.primaryDomain.url}
         publicStoreDomain={publicStoreDomain}
       />
-      <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
-        <strong
-          className="text-lg font-light font-serif"
-        >
-          {shop.name}
-        </strong>
+      <NavLink prefetch="intent" to="/" end>
+        <strong className="text-xl font-medium font-serif tracking-wide
+        ">{shop.name}</strong>
       </NavLink>
       <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
     </header>
@@ -103,12 +103,23 @@ function HeaderCtas({
   cart,
 }: Pick<HeaderProps, 'isLoggedIn' | 'cart'>) {
   return (
-    <nav className="header-ctas" role="navigation">
-      <HeaderMenuMobileToggle />
+    <nav className="flex gap-2" role="navigation">
+      {/* <HeaderMenuMobileToggle /> */}
       <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
         <Suspense fallback="Sign in">
           <Await resolve={isLoggedIn} errorElement="Sign in">
-            {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Sign in')}
+            {(isLoggedIn) =>
+              isLoggedIn ? (
+                <>
+                  <AccountIcon size={24} />
+                  <span className="">Account</span>
+                </>
+              ) : (
+                <>
+                  <AccountIcon size={24} />
+                </>              
+                )
+            }
           </Await>
         </Suspense>
       </NavLink>
@@ -134,7 +145,7 @@ function SearchToggle() {
   const {open} = useAside();
   return (
     <button className="reset" onClick={() => open('search')}>
-      Search
+      <SearchIcon size={24} />
     </button>
   );
 }
@@ -145,6 +156,7 @@ function CartBadge({count}: {count: number}) {
 
   return (
     <a
+      className="relative"
       href="/cart"
       onClick={(e) => {
         e.preventDefault();
@@ -157,7 +169,10 @@ function CartBadge({count}: {count: number}) {
         } as CartViewPayload);
       }}
     >
-      Cart <span aria-label={`(items: ${count})`}>{count}</span>
+      <CartIcon size={24} />
+      <span className="absolute -top-1.5 -right-1.5 bg-black text-white text-xs rounded-full w-4 h-4 flex items-center justify-center" aria-label={`(items: ${count})`}>
+        {count}
+      </span>
     </a>
   );
 }

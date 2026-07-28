@@ -197,6 +197,7 @@ a {
 a:hover {
   text-decoration: underline;
   cursor: pointer;
+  text-underline-offset: 6px;
 }
 
 hr {
