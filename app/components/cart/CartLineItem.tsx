@@ -1,14 +1,15 @@
 import type {CartLineUpdateInput} from '@shopify/hydrogen/storefront-api-types';
-import type {CartLayout, LineItemChildrenMap} from '~/components/CartMain';
 import {CartForm, Image, type OptimisticCartLine} from '@shopify/hydrogen';
 import {useVariantUrl} from '~/lib/variants';
 import {Link} from 'react-router';
-import {ProductPrice} from './ProductPrice';
-import {useAside} from './Aside';
+
 import type {
   CartApiQueryFragment,
   CartLineFragment,
 } from 'storefrontapi.generated';
+import { ProductPrice } from '../product/ProductPrice';
+import { useAside } from '../layout/Aside';
+import type { CartLayout, LineItemChildrenMap } from './CartMain';
 
 export type CartLine = OptimisticCartLine<CartApiQueryFragment>;
 

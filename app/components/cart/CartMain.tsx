@@ -1,9 +1,9 @@
 import {useOptimisticCart} from '@shopify/hydrogen';
 import {Link} from 'react-router';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
-import {useAside} from '~/components/Aside';
-import {CartLineItem, type CartLine} from '~/components/CartLineItem';
+import {useAside} from '~/components/layout/Aside';
 import {CartSummary} from './CartSummary';
+import { CartLineItem, type CartLine } from './CartLineItem';
 
 export type CartLayout = 'page' | 'aside';
 
